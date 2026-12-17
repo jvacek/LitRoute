@@ -132,7 +132,6 @@ TODOs/              # task trackers
 - **Adding i18n keys or running `scripts/*-translations.py`**
   → **read `scripts/README.md` first.**
 - **Brand voice / translator tone** → `brand/TRANSLATOR_GUIDE.md`
-- **Security audit snapshot** → `SECURITY.md`
 
 ## Dependency Management
 
