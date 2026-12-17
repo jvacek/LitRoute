@@ -25,7 +25,7 @@ There's no dedicated passkey button. The email field has `autoComplete="username
 - `is_authenticated` session — redirects directly to the app (e.g. after OAuth callback lands back at `/accounts/login/`).
 - `login_by_code` pending flow — restores the code-entry step if the user navigated away mid-flow.
 
-After any successful login, the default redirect is `/profile/` (not `/`). A `?next=` param overrides this.
+After any successful login, the default redirect is `/profile/` (not `/`). A `?next=` param overrides this. Always read it through `safeNextPath()` (`lib/safeNextPath.ts`): React Router throws on external URLs, so anything that isn't a same-origin path must fall back to the default.
 
 ### Social providers
 

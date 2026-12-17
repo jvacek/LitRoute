@@ -18,6 +18,7 @@ import { apiFetch } from '../api';
 import type { components } from '../api/schema';
 import { FieldErrors, NonFieldErrors } from '../components/AllauthErrors';
 import SocialProviders from '../components/SocialProviders';
+import { safeNextPath } from '../lib/safeNextPath';
 import { reportError } from '../lib/sentry';
 import { useTurnstileGate } from '../lib/useTurnstileGate';
 import { inputClass, labelClass, primaryBtn } from '../styles';
@@ -44,7 +45,7 @@ export default function Login() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { refresh } = useAuth();
-  const destination = searchParams.get('next') ?? '/profile/';
+  const destination = safeNextPath(searchParams.get('next'), '/profile/');
 
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');

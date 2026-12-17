@@ -8,6 +8,7 @@ import brusselsImg from '../assets/journey/brussels.webp';
 import { FieldErrors, NonFieldErrors } from '../components/AllauthErrors';
 import { useAuth } from '../AuthContext';
 import { getSession, type AllauthError } from '../lib/allauthApi';
+import { safeNextPath } from '../lib/safeNextPath';
 import { reportError } from '../lib/sentry';
 import { inputClass, labelClass, primaryBtn } from '../styles';
 
@@ -18,7 +19,7 @@ export default function Signup() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { refresh } = useAuth();
-  const destination = searchParams.get('next') ?? '/';
+  const destination = safeNextPath(searchParams.get('next'), '/');
 
   const [name, setName] = useState('');
   const [errors, setErrors] = useState<AllauthError[]>([]);
